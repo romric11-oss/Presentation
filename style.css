@@ -1,5 +1,6 @@
 img {
     width: 200px;
+    border-radius: 50px;
     max-width: 100%;
     height: auto;
 }
@@ -32,7 +33,7 @@ nav a:hover {
 #contact {
     margin-top: 40px;
     padding: 20px;
-    background-color: #e9f5ff;
+    background-color: #e9e9e9;
     border-radius: 8px;
 }
 
@@ -45,11 +46,72 @@ body {
 p {
   padding: 15px;
   border: 1px solid #cccccc;
+  background-color: #bbbbbb;
+  border-radius: 50px;
   margin-bottom: 20px;
   line-height: 1.6;   /* espace entre les lignes */
 }
+.dag {
+  padding: 15px;
+  border: 1px solid #cccccc;
+  background-color: #bbbbbb;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
 
 h2 {
-  max-width: 98px;   /* largeur maximale du contenu */
+  width: fit-content;   /* la bordure s'adapte au texte */
+  padding: 0 10px;
   border: 1px solid #cccccc;
+}
+
+.profil {
+  display: flex;        /* côte à côte */
+  gap: 20px;            /* espace entre les deux */
+  align-items: center;  /* centrés en hauteur */
+}
+
+.profil img {
+  flex-shrink: 0;       /* la photo ne rétrécit pas */
+}
+
+.projet1 {
+  display: grid;        /* côte à côte */
+  align-items: center;  /* centrés en hauteur */
+}
+
+.projet2 {
+  display: grid;          
+  align-items: center;  /* centrés en hauteur */
+}
+
+.projet3 {
+  display: grid;     
+  align-items: center;  /* centrés en hauteur */
+}
+
+.projet {
+  display: flex;        /* côte à côte */
+  gap: 20px;          
+  border: 1px solid #cccccc;           /* espace entre les deux */
+  align-items: center;  /* centrés en hauteur */
+}
+
+@media (max-width: 600px) {
+  .profil {
+    flex-direction: column;  /* l'un sous l'autre */
+  }
+  .projet1 {
+    flex-direction: column;  /* l'un sous l'autre */
+  }
+  .projet2 {
+    flex-direction: column;  /* l'un sous l'autre */
+  }
+  .projet3 {
+    flex-direction: column;  /* l'un sous l'autre */
+  }
+  .projet {
+    flex-direction: column;  /* l'un sous l'autre */
+  }
 }
