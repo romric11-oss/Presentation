@@ -1,14 +1,46 @@
-img {
-    width: 200px;
-    border-radius: 50px;
-    max-width: 100%;
-    height: auto;
+/* ========== ÉTAPE 9 : Palette chocolat, beige, noir ========== */
+
+:root {
+    --noir: #000000;
+    --chocolat: #8B4513;
+    --chocolat-clair: #D2691E;
+    --beige: #d68e4a;
+    --beige-clair: #FAF0E6;
+    --beige-tres-clair: #FFF8EF;
+}
+
+/* Reset de base */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--noir);
+    background-color: var(--beige);
+    line-height: 1.6;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+/* Header et navigation */
+header {
+    padding-top: 10px;
+    padding-bottom: 10px;
 }
 
 nav {
-    background-color: #f4f4f4;
+    background-color: var(--beige);
     padding: 10px 0;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 3px solid var(--chocolat);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 nav ul {
@@ -18,100 +50,163 @@ nav ul {
     display: flex;
     gap: 20px;
     justify-content: center;
+    flex-wrap: wrap;
 }
 
 nav a {
     text-decoration: none;
-    color: #333;
+    color: var(--noir);
     font-weight: bold;
 }
 
 nav a:hover {
-    color: #0066cc;
+    color: var(--chocolat-clair);
 }
 
-#contact {
-    margin-top: 40px;
-    padding: 20px;
-    background-color: #e9e9e9;
-    border-radius: 8px;
+/* Titre principal */
+h1 {
+    font-size: 2rem;
+    color: var(--chocolat);
+    text-align: center;
+    margin: 20px 0 10px;
 }
 
-body {
-  max-width: 700px;   /* largeur maximale du contenu */
-  margin: 0 auto;     /* centre la page */
-  padding: 20px;      /* le texte ne colle pas aux bords */
+/* Sections principales */
+section {
+    padding: 30px 20px;
+    margin-bottom: 20px;
+    background-color: var(--beige);
+    border: 2px solid var(--chocolat);
+    border-radius: 10px;
 }
 
+section h2 {
+    width: fit-content;
+    padding: 0 10px;
+    border: 2px solid var(--chocolat);
+    color: var(--chocolat);
+    margin: 0 auto 20px;
+    border-radius: 6px;
+    background-color: var(--beige-clair);
+}
+
+main {
+    padding: 0 20px;
+}
+
+/* Paragraphes et remerciements */
 p {
-  padding: 15px;
-  border: 1px solid #cccccc;
-  background-color: #bbbbbb;
-  border-radius: 50px;
-  margin-bottom: 20px;
-  line-height: 1.6;   /* espace entre les lignes */
-}
-.dag {
-  padding: 15px;
-  border: 1px solid #cccccc;
-  background-color: #bbbbbb;
-  border-radius: 10px;
-  margin-bottom: 20px;
-  line-height: 1.6;
+    padding: 15px;
+    border: 1px solid var(--chocolat);
+    background-color: var(--beige);
+    color: var(--noir);
+    border-radius: 8px;
+    margin-bottom: 20px;
 }
 
-h2 {
-  width: fit-content;   /* la bordure s'adapte au texte */
-  padding: 0 10px;
-  border: 1px solid #cccccc;
+.dag {
+    padding: 15px;
+    border: 1px solid var(--chocolat);
+    background-color: var(--beige);
+    border-radius: 8px;
+    margin-bottom: 20px;
 }
+
+/* ========== ÉTAPE 7 : Mise en page Flexbox (responsive) ========== */
 
 .profil {
-  display: flex;        /* côte à côte */
-  gap: 20px;            /* espace entre les deux */
-  align-items: center;  /* centrés en hauteur */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    align-items: center;
+    justify-content: center;
+    margin: 30px 0;
+    background-color: transparent;
+    border: none;
 }
 
 .profil img {
-  flex-shrink: 0;       /* la photo ne rétrécit pas */
-}
-
-.projet1 {
-  display: grid;        /* côte à côte */
-  align-items: center;  /* centrés en hauteur */
-}
-
-.projet2 {
-  display: grid;          
-  align-items: center;  /* centrés en hauteur */
-}
-
-.projet3 {
-  display: grid;     
-  align-items: center;  /* centrés en hauteur */
+    flex-shrink: 0;
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--chocolat);
 }
 
 .projet {
-  display: flex;        /* côte à côte */
-  gap: 20px;          
-  border: 1px solid #cccccc;           /* espace entre les deux */
-  align-items: center;  /* centrés en hauteur */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    border: 2px solid var(--chocolat);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 30px;
+    background-color: var(--beige-clair);
 }
 
+.projet1,
+.projet2,
+.projet3 {
+    border: 1px solid var(--chocolat);
+    padding: 15px;
+    border-radius: 8px;
+    background-color: var(--beige);
+    flex: 1 1 220px;
+    max-width: 300px;
+    text-align: center;
+}
+
+.projet1 h3,
+.projet2 h3,
+.projet3 h3 {
+    color: var(--chocolat);
+    border: none;
+    margin: 0 0 10px;
+}
+
+/* Contact */
+#contact {
+    margin-top: 40px;
+    padding: 20px;
+    background-color: var(--beige);
+    border: 2px solid var(--chocolat);
+    border-radius: 10px;
+}
+
+#contact h2 {
+    color: var(--chocolat);
+}
+
+/* Pied de page */
+footer {
+    text-align: center;
+    padding: 25px;
+    font-size: 0.9rem;
+    color: var(--chocolat);
+    background-color: var(--noir);
+    border-top: 3px solid var(--chocolat);
+    margin-top: 40px;
+}
+
+/* ========== Adaptation mobile ========== */
+
 @media (max-width: 600px) {
-  .profil {
-    flex-direction: column;  /* l'un sous l'autre */
-  }
-  .projet1 {
-    flex-direction: column;  /* l'un sous l'autre */
-  }
-  .projet2 {
-    flex-direction: column;  /* l'un sous l'autre */
-  }
-  .projet3 {
-    flex-direction: column;  /* l'un sous l'autre */
-  }
-  .projet {
-    flex-direction: column;  /* l'un sous l'autre */
-  }
+    .profil {
+        flex-direction: column;
+        text-align: center;
+    }
+    .projet {
+        flex-direction: column;
+        align-items: center;
+    }
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+    section {
+        padding: 20px 10px;
+    }
 }
